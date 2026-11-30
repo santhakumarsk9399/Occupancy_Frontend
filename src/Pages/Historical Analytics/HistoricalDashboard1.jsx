@@ -119,6 +119,15 @@ const HistoricalDashboard1 = ({ filterVersion ,zonesFromParent }) => {
         : zonesInput;
 
       // Default full-day time range for predefined filters
+
+      const fromDate = dateTimeFilter
+        ? dateTimeFilter.fromDate
+        : filterValue;
+
+      const toDate = dateTimeFilter
+        ? dateTimeFilter.toDate
+        : filterValue;
+
       const startTime = dateTimeFilter
         ? dateTimeFilter.startTime
         : "00:00";
@@ -127,13 +136,16 @@ const HistoricalDashboard1 = ({ filterVersion ,zonesFromParent }) => {
         ? dateTimeFilter.endTime
         : "23:59";
 
-      // Construct API date-time values
+      // Final API payload
       const payload = {
         zoneName: zonesString,
-        fromDate:filterValue
-        // startDate: `${filterValue}, ${startTime}:00`,
-        // endDate: `${filterValue}, ${endTime}:59`
+        startDate: fromDate,
+        endDate: toDate,
+        startTime: startTime,
+        endTime: endTime
       };
+
+      console.log("Final API Payload:", payload);
 
       console.log("========== API REQUEST ==========");
       console.log("Payload:", payload);

@@ -530,17 +530,29 @@ const HistoricalDashboard2 = ({
 
       try {
         // Default full-day time range for predefined filters
-        const startTime = dateTimeFilter ? dateTimeFilter.startTime : "00:00";
+        const fromDate = dateTimeFilter
+          ? dateTimeFilter.fromDate
+          : filterValue;
 
-        const endTime = dateTimeFilter ? dateTimeFilter.endTime : "23:59";
+        const toDate = dateTimeFilter
+          ? dateTimeFilter.toDate
+          : filterValue;
 
-        // Prepare API payload
+        const startTime = dateTimeFilter
+          ? dateTimeFilter.startTime
+          : "00:00";
+
+        const endTime = dateTimeFilter
+          ? dateTimeFilter.endTime
+          : "23:59";
+
+        // Final API payload
         const payload = {
           zoneName: zonesString,
-          fromDate: fromDate
-          // startDate: `${fromDate}, ${startTime}:00`,
-
-          // endDate: `${fromDate}, ${endTime}:59`,
+          startDate: fromDate,
+          endDate: toDate,
+          startTime: startTime,
+          endTime: endTime
         };
 
         console.log("========== DASHBOARD 2 API ==========");
